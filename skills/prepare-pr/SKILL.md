@@ -25,4 +25,6 @@ If history cleanup is authorized, use a clean isolated checkout or first preserv
 
 ## Return or publish the artifact
 
+Use [write-clearly](../write-clearly/SKILL.md) for the author's voice and the repository's audience. Leave any required personal attestations to their named author.
+
 Return the title, description, and useful review order. If creation or update was requested, perform that authorized operation and confirm the resulting URL, target branches, and remote state. Reuse existing authorization rather than asking again. A prepared draft, an updated PR, passing checks, and merge readiness are distinct results. Do not merge or deploy as part of preparation.

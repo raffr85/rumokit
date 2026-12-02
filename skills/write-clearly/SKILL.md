@@ -1,6 +1,6 @@
 ---
 name: write-clearly
-description: Use when drafting or revising user-facing technical explanations, status, documentation, or delivery summaries.
+description: Use when drafting technical explanations, PR comments, or team messages in the user's voice for a specific audience.
 ---
 
 # Write Clearly
@@ -14,6 +14,14 @@ Start with the answer or observable result the user asked for. Explain the concr
 Use the project's established terms and actual names. Explain a necessary unfamiliar term once. Do not replace a concrete operation with an abstract metaphor, invent synonyms for one concept, or assume a glossary makes an answer understandable to a new reader.
 
 When someone asks again what a change means, switch to one concrete before-and-after example in their terms. Show who does what differently and which part already exists. Put the mechanism and any uncertainty after that answer. Preserve the technical detail the reader needs to decide.
+
+## Write something the person can send
+
+Use the language, directness, terminology and level of detail the user uses with **this audience**. Start from their own relevant wording or corrections when available. A conversation with an assistant, a quoted teammate and a bot review are poor substitutes for how they talk to a colleague. If examples are scarce, make a plain, editable draft. Use [adapt-workstyle](../adapt-workstyle/SKILL.md) when the user wants to calibrate or keep a preference.
+
+In an inline review, put the trigger, visible consequence and requested change together where the author can act. In a team chat, lead with who needs to do what and why it matters now. Link to the PR or thread for technical detail when available. Keep the same facts across channels, share only what belongs with that audience, and use the actual destination's conventions. Give the finished text when asked for a message. Keep private reviewer notes outside it.
+
+Use first person for the user's stated requests or decisions. Attribute tests, observations and approvals to whoever performed them. Respect human-authored fields and disclosure rules at the destination. A draft stays in the conversation unless sending to that destination is authorized. When sending is requested and possible, report the observed result for each destination.
 
 ## Make the status intelligible
 

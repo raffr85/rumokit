@@ -11,6 +11,8 @@ Compare proposed or delivered behavior with the agreement that governs this task
 
 Start with the intent receipt from this task, usually the earlier write-back in the same conversation. Follow an existing spec or task reference when it carries the agreement. Use the latest authorized change to each affected decision. If no prior receipt exists, identify the original request or decision you recovered and say when the comparison is retrospective. If the source is missing, leave its authority unconfirmed.
 
+If the governing criterion itself is in doubt, use the result of [trace-product-intent](../trace-product-intent/SKILL.md) or load it to recover the intended outcome. Preserve an open question through the verdict and proposed tests.
+
 For each material changed outcome or effect, identify:
 
 - what the agreement requires or forbids, and its source;

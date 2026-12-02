@@ -26,6 +26,8 @@ A preference or newly proposed feature does not override the agreed outcome. If 
 
 ## Apply authorized resolutions
 
+Use [write-clearly](../write-clearly/SKILL.md) for wording addressed to the reviewer or team. Preserve the technical disposition and the intended recipient's context.
+
 For accepted repairs, use `debug-change` or `implement-change` as support for the owning correction, including their verification obligations. Do not alter expected results merely to make a finding disappear. Inspect the integrated diff and check that the repair addresses the reported case without violating preservation obligations.
 
 Before replying or resolving, refresh the remote head and thread state. Distinguish a local fix from a published one. A claim that the PR fixes a defect needs evidence on the published revision; local work can instead be reported as pending publication. For a false positive or already-addressed comment, cite the evidence supporting that disposition. Post replies or change thread state only within existing authorization, avoiding duplicate responses.

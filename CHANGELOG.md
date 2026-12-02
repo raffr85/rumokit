@@ -1,5 +1,12 @@
 # Changes
 
+## 2.2.0
+
+- Shorten `clarify-intent` and route disputed goals to `trace-product-intent`. Reviews distinguish open product decisions from confirmed defects.
+- Help developers set and revise working preferences using their host's existing facilities.
+- Triage a reviewer's PR queue, compare revisions on a return review, and draft distinct PR comments and team messages in the developer's voice.
+- Add `respond-to-incident` for live service impact, authorized mitigation and recovery of outstanding work. `debug-change` remains available for defects and root-cause repairs.
+
 ## 2.1.0
 
 - Teach `verify-change` to reuse sufficient tests and protect distinct failures that the existing suite would miss.

@@ -51,11 +51,13 @@ A utility can own the result when the user directly requests its artifact. Other
 | Kind | Skill | Result |
 | --- | --- | --- |
 | Router | `use-rumokit` | Primary owner and smallest justified composition |
+| Outcome/support | `adapt-workstyle` | Scoped working preferences derived from the developer's own choices and corrections |
 | Outcome | `understand-code` | Evidence-backed explanation of the current system |
 | Outcome | `locate-change` | Owning path, required companions, and verification entry point |
 | Outcome | `research-decision` | Facts, options, contradictions, and evidence gaps |
 | Outcome | `scope-product-increment` | MVP, V1, product boundary, and release-order decisions |
 | Outcome | `clarify-intent` | Material human decisions needed for the requested result |
+| Outcome/support | `trace-product-intent` | User outcome and its source, or the decision still needed when the request may solve the wrong problem |
 | Outcome/support | `resolve-product-decisions` | Consequential product choices resolved through an example-driven interview |
 | Outcome/support | `model-domain` | Precise terms, states, invariants, and authority relationships |
 | Outcome | `prototype-decision` | A disposable artifact that answers one uncertain question |
@@ -64,12 +66,14 @@ A utility can own the result when the user directly requests its artifact. Other
 | Outcome | `plan-change` | Ordered, verifiable implementation units |
 | Outcome | `implement-change` | New or changed behavior on the real path |
 | Outcome | `debug-change` | Root-cause fix with reproduction and regression evidence |
+| Outcome | `respond-to-incident` | Current user impact, mitigation within the responder's authority, and recovery of new and previously affected operations |
 | Outcome | `refactor-change` | Structural change with preservation evidence |
 | Outcome/support | `reduce-complexity` | Changed-artifact necessity check or requested cleanup, preserving behavior and meaning |
 | Outcome/support | `check-agreement` | Proposed or delivered effects reconciled with accepted outcomes and exclusions |
 | Outcome/support | `write-clearly` | Understandable technical writing with concrete result, evidence, and limits |
 | Outcome | `verify-change` | Regression coverage for independent failure modes and a verdict on the delivered behavior |
 | Outcome | `review-change` | Prioritized, evidence-backed findings |
+| Outcome | `triage-reviews` | Review requests ordered by who can act, with revision-aware follow-through when requested |
 | Outcome | `finish-change` | Final-state readiness and handoff |
 | Outcome | `prepare-pr` | Reviewable PR description and requested creation or update |
 | Outcome | `address-review` | Evidence-backed feedback dispositions and authorized resolutions |
@@ -83,7 +87,7 @@ A utility can own the result when the user directly requests its artifact. Other
 
 The catalog size is not a target or a cap. A separate capability can improve discovery and application when it has a distinct trigger and completion condition. Router-led new work loads clarification and one owner. A directly requested narrow result can establish its already-explicit scope inline. Design, specification, and planning share `reduce-complexity` with code-changing owners and review. Its necessity check distinguishes accepted obligations from proposed mechanisms before those mechanisms become required work. Reuse an equivalent check of unchanged content rather than adding a cleanup phase. Placement remains conditional.
 
-`clarify-intent` binds the current task and working agreement. A consequential unresolved product choice activates `resolve-product-decisions` before dependent work; ambiguous terminology, transitions, or effect ownership activates `model-domain`. These are reusable independent capabilities, not a requirement to interview every fully specified edit or create a glossary for every task.
+`clarify-intent` binds the current task and working agreement. When the goal behind a proposed solution is uncertain, `trace-product-intent` follows the experience of the person affected. When the goal is known but a product choice is open, `resolve-product-decisions` conducts the interview. Ambiguous terminology, transitions, or effect ownership can activate `model-domain`. A fully specified edit proceeds directly.
 
 `check-agreement` runs before a newly exposed material commitment, at worker integration, after conflicting recovery, and when assessing final outcome fit. It distinguishes aligned, unresolved, and conflicting changes from evidence gaps. New persistence or infrastructure is allowed when the accepted guarantees justify it; the check must not reduce the requested capability to make the artifact easier to validate.
 

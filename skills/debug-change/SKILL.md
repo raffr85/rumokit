@@ -7,6 +7,8 @@ description: Use when diagnosing or fixing defects, regressions, failing tests, 
 
 Reproduce and localize the cause that owns the failure. Fix it only when the user requested a fix.
 
+If the issue may be disrupting a running service and its impact or recovery is still unknown, use [respond-to-incident](../respond-to-incident/SKILL.md) for that part of the work. A local failing test or a confirmed defect with settled operational impact can proceed directly here.
+
 ## Establish the symptom
 
 Capture the exact observed and expected behavior, environment, revision, input, and boundary. Reproduce safely when possible. If reproduction is unavailable, say what substitute evidence is being used and lower confidence accordingly.

@@ -23,7 +23,7 @@ router instructions. The install path is checked against Codex CLI 0.153.1.
 To pin this release, use its tag when adding the marketplace.
 
 ```sh
-codex plugin marketplace add raffr85/rumokit --ref v2.1.0
+codex plugin marketplace add raffr85/rumokit --ref v2.2.0
 ```
 
 Then run `codex plugin add rumokit@rumokit`.

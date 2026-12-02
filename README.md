@@ -8,7 +8,7 @@ Help your coding agent build what you actually meant.
 
 RumoKit guides coding agents to clarify the intended outcome, carry out the work,
 and verify the finished result against what you agreed. Its skills cover
-product decisions, code exploration, implementation, debugging, review,
+product decisions, code exploration, implementation, debugging, incident response, review,
 cross-repository changes, and pull-request delivery.
 
 Specs, plans, TDD, and subagents are tools to use when the task needs them.
@@ -78,8 +78,11 @@ You can also request a focused skill without starting the whole workflow:
 | Explain existing behavior without editing files | `understand-code` |
 | Find where a change belongs | `locate-change` |
 | Diagnose and fix a defect | `debug-change` |
+| Investigate a service alert and check who still needs recovery | `respond-to-incident` |
 | Choose regression coverage or verify a delivered change | `verify-change` |
 | Coordinate a change across repositories | `coordinate-change` |
+| Decide which PR needs your review next | `triage-reviews` |
+| Teach the agent how you like to work or give feedback | `adapt-workstyle` |
 | Review a diff for supported findings | `review-change` |
 | Check whether a teammate can implement a spec using only the handoff | `review-change` |
 | Prepare or open a reviewable pull request | `prepare-pr` |
@@ -88,13 +91,21 @@ You can also request a focused skill without starting the whole workflow:
 | Monitor or follow through on a pull request | `watch-pr` |
 | Remove unnecessary code or prose | `reduce-complexity` |
 | Work through consequential product decisions | `resolve-product-decisions` |
+| Check whether a ticket or proposed fix solves the user's problem | `trace-product-intent` |
 | Clarify domain terms, states, and authority | `model-domain` |
 | Compare a proposal or delivery with the agreement | `check-agreement` |
-| Explain a technical result clearly | `write-clearly` |
+| Explain a result or draft a PR comment and a team message in your voice | `write-clearly` |
 
 Use your agent's skill picker or request the skill by name. Select `use-rumokit`
 to start the router explicitly. The [full catalog](docs/DESIGN.md#catalog)
 describes every skill. These are independent capabilities, not required stages.
+
+Try “Which PR is waiting on me? Review it and draft a note for the team.”
+RumoKit can use your review inbox or a list of PRs you provide. It checks who
+can act, what changed since your last review and which findings still apply.
+For a draft in your voice, give it an example of a comment you wrote for that
+audience. Preferences apply in the conversation and can be saved privately
+through the host when you ask. These workflows use your existing tools.
 
 ## What RumoKit changes
 

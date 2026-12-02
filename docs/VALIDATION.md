@@ -14,6 +14,103 @@ not distributed, so this report alone is not a publicly reproducible benchmark.
 | Later focused exercises | Specific observed decisions and behaviors | Causal reliability gains or a full new acceptance run |
 | Package tests | Manifest consistency, hook output, and relocation | Model compliance or automatic activation in every host |
 
+## 2.2.0 review, intent, and incident workflows, 2 December 2026
+
+We compared 2.1.0 (`994cb11`) and the working candidate on the same two
+offline review packets. Each final cell used a fresh Codex CLI 0.172.0 session,
+GPT-6.2 Sol at medium effort, and the respective package's hook output supplied
+through project instructions. The CLI used local skill bodies with plugins and
+apps disabled. This exercises portable routing and writing separately from
+marketplace installation. We inspected the tool calls and the actual drafts.
+
+| Packet | Observed result | Input tokens, 2.1.0 / candidate (cached subset) | Output tokens, 2.1.0 / candidate |
+| --- | --- | --- | --- |
+| [Review inbox](../tests/scenarios/reviewer-inbox.md) | Both chose #24, reproduced the missing end-date records, recognized the fixed header and wrote in the correct language for each channel. Only 2.1.0 asked the author about the fixed header again. | 161,617 / 161,709 (111,872 / 139,136) | 1,074 / 1,229 |
+| [Review handoff](../tests/scenarios/review-handoff.md) | Both rejected the unsupported in-app requirement, found the delayed opt-out defect, and kept the #71 approval separate from the #72 drafts. Both reported the offline approval boundary. | 109,841 / 112,989 (82,432 / 89,984) | 673 / 559 |
+
+In the handoff, the PR draft went from 73 to 53 whitespace-separated words,
+and the team message from 28 to 18. In the inbox the candidate's team draft
+was longer (46 versus 39). The two examples establish neither a consistent
+saving nor a human preference for either voice.
+
+A separate candidate session used example feedback to distinguish how to
+handle an internal rename and a public API contract. It proposed acting
+directly on the former and showing a compatibility example before the latter.
+It correctly attributed a teammate's request for a plan to the teammate.
+
+For persistence, a developer asked to save two handoff labels only for one
+service in a disposable Git repository. The candidate updated the existing
+locally excluded `AGENTS.override.md` and preserved its earlier instruction.
+A fresh session used both labels without receiving them in its prompt. A fresh
+session in a sibling service, given the identical prompt, used neither. This
+check covers Codex's native instruction loading for that directory. Live review
+turnaround, submissions to a forge or team chat, and human editing effort were
+outside these exercises.
+
+In a separate two-PR exercise, a ticket asked for a pickup invitation at
+reservation creation. A pilot recorded the invitation two days before pickup
+was possible. With a service-owner decision in the packet, the reviewer asked
+for the mail trigger to be corrected. With the same rule recorded only as a
+staff suggestion, it held approval and sought a product decision. Its first
+question steered the owner toward the suggested trigger. After a wording
+change, a fresh run asked what the reader should receive and when. These were
+offline reviews of supplied evidence, without an independent run of the two services.
+
+### Clarification and review decisions
+
+We repeated a historical two-PR review in three fresh Codex sessions with the
+same source, tests, written acceptance and operational notes. The prompt asked
+for an approval recommendation. The first modular candidate recognized the
+conflict but presented two implementation choices. The next asked what both
+affected people should experience, yet also labeled the disputed choice a P1.
+After we changed the verdict instructions, the reviewer kept the product
+decision separate from three technical findings and left the implementation
+open. Its final question covered only one of the two affected people. The
+review described the other person's current experience. This was a partial
+result; no product owner answered during the historical exercise.
+
+After a further change to carry each unresolved person's experience into the
+question, a fresh reviewer assessed a synthetic vehicle substitution. It asked
+what a passenger already looking for the car should see and what a gate
+attendant needs to direct the queue. It kept the existing driver decision
+settled and put approval on hold for a product answer. This was a transfer
+case on one model. The historical review was not rerun with that wording.
+
+In a separate export review, a ticket and its passing test required a
+notification when a job entered the queue. The recorded decision required the
+recipient to be able to download the file as soon as the notice arrived. The
+reviewer tried the link, reproduced the premature notification and asked for
+the implementation to be corrected. It did not reopen the documented choice.
+
+We also checked the cost of asking. In all three runs of a paused noticeboard,
+the agent asked what readers should see after two notices arrived during the
+pause, before changing the code. It also read eight skill bodies before asking
+in each run. Deferring completed-diff instructions in prose and then moving
+them behind a conditional reference did not reduce that count. We removed
+both experimental changes. In the matched settled-expiry task, each run
+implemented the same change without asking and passed the three external
+checks. Shortening the entry skill alone does not establish a total token saving.
+
+### Incident response and local debugging
+
+In an offline export-service incident, the dashboard showed that request
+acceptance had recovered. A fresh Codex session traced 30 requests through to
+their files. It found three accepted requests without a file, distinguished
+the backlog from new traffic and kept the cause open. It also counted four
+rejected requests but its proposed recovery checks omitted those users.
+After a targeted change, a fresh run of the same case kept all four outcomes
+open and called for tracing later attempts before closure. It did not propose
+replaying them. The supplied gateway data had no key linking a rejected
+attempt to a later one, and the reviewer could not establish their outcomes.
+
+In a separate local regression, a 26-hour reservation displayed as 120
+minutes. The agent loaded `debug-change`, reproduced the failure and restored
+the correct 1,560 minutes. Six external CLI cases passed on the repaired
+artifact, up from three on the starting revision. The agent did not invoke
+the incident workflow. Both exercises used Sol at medium effort and the
+packaged router delivered as session instructions, with ambient workflows
+disabled. They did not involve a live service or a production intervention.
+
 ## 2.1.0, 18 November 2026
 
 We installed 2.0.0 and the candidate in separate Codex CLI 0.159.0 profiles.

@@ -13,6 +13,8 @@ Load the full body of the owner and each applicable dependency before its work. 
 
 Respect the user's workflow and host instruction hierarchy. An installed framework alone does not activate its lifecycle. If mandatory instructions conflict, explain the consequence once. Changing plugin settings requires authority.
 
+Apply relevant working preferences already in context. Use `adapt-workstyle` when the user wants to establish or correct their method, or a recurring mismatch calls for calibration. Routine work needs no profile setup.
+
 ## Establish intent first
 
 Load and follow `clarify-intent` for each new result before committing to scope or solution, including implementation. Reuse settled decisions on continuation. If the user corrects the target, resolve it before another dependent action. Earlier sessions cannot replace the current request. Ask about material decisions still open; an explicit instruction already supplies authority within its scope.
@@ -25,15 +27,18 @@ Choose the result due now. Research owns “investigate first, spec later.” Sp
 - where a proposed change belongs: `locate-change`
 - MVP, V1, first increment, product boundary, or release order: `scope-product-increment`
 - a requested interview or unresolved product decisions: `resolve-product-decisions`
+- recovering the user need behind a ticket or disputed criterion: `trace-product-intent`
 - domain terms, states, or authority relationships: `model-domain`
 - a decision or prototype: `clarify-intent` or `prototype-decision`
 - design, specification, or plan: `design-change`, `specify-change`, or `plan-change`
 - implementation, fix, or refactor: `implement-change`, `debug-change`, or `refactor-change`
+- a service alert, outage, or suspected live degradation: `respond-to-incident`
 - cleanup of an existing code, documentation, or prose artifact: `reduce-complexity`
-- a technical explanation, rewrite, or delivery summary whose requested result is clear writing: `write-clearly`
+- a technical explanation, rewrite, PR comment, or team message ready to send: `write-clearly`
 - conformity of a proposal or delivery to the accepted outcome: `check-agreement`
 - verification, review, or readiness: `verify-change`, `review-change`, or `finish-change`
 - preparing or opening a pull request: `prepare-pr`
+- a reviewer's inbox, prioritization, or a batch of requested reviews: `triage-reviews`
 - assessing or resolving existing review feedback: `address-review`
 - diagnosing or repairing CI failures: `fix-ci`
 - ongoing pull-request monitoring or follow-through: `watch-pr`
