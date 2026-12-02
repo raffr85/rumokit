@@ -1,5 +1,9 @@
 # Changes
 
+## 2.2.1
+
+- Recognize workstyle feedback inside an ordinary task. Apply existing defaults in fresh chats and keep one-off exceptions local. Reuse each host's private instruction facility for standing preferences.
+
 ## 2.2.0
 
 - Shorten `clarify-intent` and route disputed goals to `trace-product-intent`. Reviews distinguish open product decisions from confirmed defects.

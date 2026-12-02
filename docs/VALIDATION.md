@@ -14,6 +14,31 @@ not distributed, so this report alone is not a publicly reproducible benchmark.
 | Later focused exercises | Specific observed decisions and behaviors | Causal reliability gains or a full new acceptance run |
 | Package tests | Manifest consistency, hook output, and relocation | Model compliance or automatic activation in every host |
 
+## 2.2.1 workstyle activation, 2 December 2026
+
+Seven fresh Codex sessions ran in disposable projects. Each had a private,
+Git-excluded `AGENTS.override.md` file. In one project the developer set PR and team-chat
+defaults while asking for a draft. In another, the developer corrected a
+draft under an existing agreement to learn project preferences. Neither
+prompt named a skill. Both changes reached the native instruction file.
+With the same new PR and prompt, fresh sessions used each project's own
+closing line. A sibling checkout used neither. A one-PR exception left the
+saved rule intact. A later chat drafted both a PR comment and a team update
+using their distinct openings and closing lines. The private instruction file
+already existed in each fixture. First-time setup in an arbitrary repository
+was outside this exercise. The cases tested writing preferences across
+audiences. They did not test whether the agent learns when to delegate work
+or interrupt the developer for a decision.
+
+The Codex CLI loaded project instructions natively. The test supplied the
+packaged startup router to the isolated sessions. The recall sessions also
+read their native instruction file, and the sibling control opened the
+workstyle skill unnecessarily. This checks the user-visible behavior without
+isolating the contribution of the new wording. Separately, Devin CLI
+3000.12.32 discovered both `AGENTS.md` and `AGENTS.local.md` as always-on
+rules in a trusted disposable checkout. Neither fixture rule appeared in a
+sibling checkout. That check measured rule discovery, not model behavior.
+
 ## 2.2.0 review, intent, and incident workflows, 2 December 2026
 
 We compared 2.1.0 (`994cb11`) and the working candidate on the same two

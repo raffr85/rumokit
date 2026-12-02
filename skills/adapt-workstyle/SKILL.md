@@ -1,16 +1,16 @@
 ---
 name: adapt-workstyle
-description: Use when learning or correcting how a developer wants to work, review changes, or communicate with their team.
+description: Use when a developer states a working habit, corrects a draft or workflow, or repeats a preference during ordinary work.
 ---
 
 # Adapt to the developer
 
-Start with the decision the preference would change. Notice when the developer wants to see a design, what they prefer to delegate, what evidence they trust, or how they want a review handed off. Learn the relevant part from the work at hand. A preference is useful when it changes the next action or deliverable.
+Apply the feedback to the work already underway. For example, if the developer says “In PRs I start with what breaks for the operator,” rewrite the comment accordingly. “Just for this PR” affects this draft alone. Apply defaults to the matching person, project, task and audience. Keep established verification and authorization boundaries.
 
-Use preferences already supplied for this person, project or audience. A direct request governs the current task within host and team policy. If the user asks you to learn from past work, inspect the relevant examples they shared or authorized. Distinguish their own words and edits from a teammate's comment, a quote, and a draft an agent produced under their account. An accepted draft can guide that audience; an uncorrected draft is weak evidence.
+Learn from the developer's own decisions and edits, including how they delegate, what evidence they want and how they write. Compare like situations. A teammate's words, an agent draft, or silence about a suggestion is weak evidence. Inspect previous conversations only when the user authorizes those examples. Keep raw transcripts out of the preference record.
 
-Infer a narrow working preference from repeated, comparable choices. Apply low-cost adjustments in the conversation. Keep a one-off exception local. When the distinction matters, ask about a concrete case: “When three reviews are waiting, what do you want me to bring to you first?” For a writing preference, try a short draft the person can edit. Their correction is stronger evidence than another round of questions. Skip setup when the task can proceed.
+“From now on, in this project…” establishes a standing preference in that scope. Save it without asking the developer to repeat it as a command. If they already enabled ongoing learning for this scope, update the same record when their own corrections establish a stable preference. Otherwise apply an inferred pattern here and, when it would prevent repeated rework, offer once to keep it. Respect a decline. An exception or a fact about the current task does not change the default.
 
-When the user wants to carry a preference into future sessions, use the host's existing personal or project-local instruction facility at the agreed scope. Record the smallest actionable rule in plain language, reuse or update an existing entry, and say where it was saved. For example, “In team chat, lead with who needs to do what. Keep file references in the PR.” Keep personal preferences and raw conversation samples out of shared project files. If the host lacks suitable private storage, give the user the short reusable text and apply it here. Support inspection, correction and removal from the same store when requested.
+For a durable change, use a [private instruction source the host loads](references/persistence.md) at the agreed scope. Record only the rule and when it applies. Update the existing entry, preserve unrelated instructions, verify the write and briefly name its location. If ongoing learning was requested, keep that choice in the same scope so the next chat can honor it. Honor requests to inspect, change, disable learning or remove rules. A fresh chat should be able to deliver the ordinary task using the saved rule directly.
 
 A preference can shape the work or a draft. Permission to post, approve, merge, or change shared settings comes from the current authorization.

@@ -17,7 +17,7 @@ When someone asks again what a change means, switch to one concrete before-and-a
 
 ## Write something the person can send
 
-Use the language, directness, terminology and level of detail the user uses with **this audience**. Start from their own relevant wording or corrections when available. A conversation with an assistant, a quoted teammate and a bot review are poor substitutes for how they talk to a colleague. If examples are scarce, make a plain, editable draft. Use [adapt-workstyle](../adapt-workstyle/SKILL.md) when the user wants to calibrate or keep a preference.
+Use the language, directness, terminology and level of detail the user uses with **this audience**. Apply matching saved defaults. Start from their own wording or corrections when available. A conversation with an assistant, a quoted teammate and a bot review are poor substitutes for how they talk to a colleague. If examples are scarce, make a plain, editable draft. When the developer corrects how you wrote it, use [adapt-workstyle](../adapt-workstyle/SKILL.md) while revising.
 
 In an inline review, put the trigger, visible consequence and requested change together where the author can act. In a team chat, lead with who needs to do what and why it matters now. Link to the PR or thread for technical detail when available. Keep the same facts across channels, share only what belongs with that audience, and use the actual destination's conventions. Give the finished text when asked for a message. Keep private reviewer notes outside it.
 

@@ -82,7 +82,6 @@ You can also request a focused skill without starting the whole workflow:
 | Choose regression coverage or verify a delivered change | `verify-change` |
 | Coordinate a change across repositories | `coordinate-change` |
 | Decide which PR needs your review next | `triage-reviews` |
-| Teach the agent how you like to work or give feedback | `adapt-workstyle` |
 | Review a diff for supported findings | `review-change` |
 | Check whether a teammate can implement a spec using only the handoff | `review-change` |
 | Prepare or open a reviewable pull request | `prepare-pr` |
@@ -103,9 +102,13 @@ describes every skill. These are independent capabilities, not required stages.
 Try “Which PR is waiting on me? Review it and draft a note for the team.”
 RumoKit can use your review inbox or a list of PRs you provide. It checks who
 can act, what changed since your last review and which findings still apply.
-For a draft in your voice, give it an example of a comment you wrote for that
-audience. Preferences apply in the conversation and can be saved privately
-through the host when you ask. These workflows use your existing tools.
+Adjust the draft in your own words. “From now on in this project, start my PR
+comments with what breaks for the operator” sets a default. Once saved in the
+host's private instructions, a new chat can just ask “Draft my review.” “For
+this PR only, use English” applies to that draft. Team messages keep their
+own style. You can also ask once to learn from recurring corrections in this
+project, or later ask to see, change or forget a preference. RumoKit handles
+these requests during the work; you do not have to invoke a skill by name.
 
 ## What RumoKit changes
 

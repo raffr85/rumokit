@@ -13,7 +13,7 @@ Load the full body of the owner and each applicable dependency before its work. 
 
 Respect the user's workflow and host instruction hierarchy. An installed framework alone does not activate its lifecycle. If mandatory instructions conflict, explain the consequence once. Changing plugin settings requires authority.
 
-Apply relevant working preferences already in context. Use `adapt-workstyle` when the user wants to establish or correct their method, or a recurring mismatch calls for calibration. Routine work needs no profile setup.
+Apply the developer's matching defaults from host instructions silently. When they describe a standing habit, correct the way you worked, or repeatedly edit the same choice, use `adapt-workstyle` during the task without waiting for its name. A one-off exception takes effect here. A routine request with an established default needs no calibration.
 
 ## Establish intent first
 
