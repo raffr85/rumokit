@@ -1,236 +1,87 @@
-# Install RumoKit
+# Install RumoKit v2.3.0-beta.1
 
-Use the instructions for your coding agent. Install the agent's CLI first and
-complete its normal authentication. RumoKit needs no separate account or API key.
+This is an opt-in prerelease. [Stable v2.2.1](https://github.com/raffr85/rumokit/blob/v2.2.1/docs/INSTALL.md) remains on the default branch. Both versions use the `rumokit` identity. Use an isolated profile or OS account to keep your stable install intact. A different project directory alone does not isolate user-wide plugins.
 
-Review the [security guidance](SECURITY.md) before enabling hooks. Executable
-hooks use a POSIX shell; Windows-native hook execution has not been validated.
+## Download
 
-## Codex
-
-### Install from GitHub
+Choose **Core** for Direct.1 alone or **Full** to add the [33 specialists](DESIGN.md#catalog). Both use one startup hook. Keep the unpacked directory in place. The following commands use a POSIX shell, `curl`, `shasum` and `unzip`.
 
 ```sh
-codex plugin marketplace add raffr85/rumokit
-codex plugin add rumokit@rumokit
+variant=core  # change to full for optional specialists
+beta="$HOME/.local/share/rumokit/v2.3.0-beta.1/$variant"
+(
+  set -e
+  mkdir -p "$beta"
+  cd "$beta"
+  url=https://github.com/raffr85/rumokit/releases/download/v2.3.0-beta.1
+  file="rumokit-2.3.0-beta.1-$variant.zip"
+  curl -fLsS "$url/$file" -o "$file"
+  curl -fLsS "$url/SHA256SUMS" -o SHA256SUMS
+  grep -F "  $file" SHA256SUMS | shasum -a 256 -c -
+  unzip -q "$file" -d plugin
+)
 ```
 
-RumoKit includes all its skills and the startup hook in one plugin.
-Launch `codex`, open `/hooks`, and review and trust RumoKit's `SessionStart`
-hook. Then start a new task in your client. The hook only reads the bundled
-router instructions. The install path is checked against Codex CLI 0.153.1.
+Continue after the checksum reads `OK` and extraction succeeds. You can also [download the assets manually](https://github.com/raffr85/rumokit/releases/tag/v2.3.0-beta.1). GitHub's automatic source archives contain the full source tree. The two named ZIPs contain the plugin files. Inspect [the hook](../hooks/session-start) before trusting it. It needs Bash and executable permission.
 
-To pin this release, use its tag when adding the marketplace.
+## Codex CLI
+
+In the same shell, run these commands from the project you want to work in. They use a new Codex home specific to this package. A fresh home may require sign-in.
 
 ```sh
-codex plugin marketplace add raffr85/rumokit --ref v2.2.1
+(
+  set -e
+  export CODEX_HOME="$beta/codex-home"
+  mkdir -p "$CODEX_HOME"
+  codex --no-daemon plugin marketplace add "$beta/plugin"
+  codex --no-daemon plugin add rumokit@rumokit
+  codex --no-daemon plugin list --marketplace rumokit
+  codex --no-daemon
+)
 ```
 
-Then run `codex plugin add rumokit@rumokit`.
-
-### Check the installation
-
-```sh
-codex plugin list --marketplace rumokit
-```
-
-Check that `rumokit` is installed and enabled. In a new task, the skill picker
-should include `rumokit:use-rumokit` and the other focused skills.
-Check the hook output or startup context to confirm that the hook ran.
-
-If the hook is unavailable or untrusted, you can still select
-`rumokit:use-rumokit` explicitly. Skill discovery and hook execution are
-separate checks.
-
-### Use a local checkout or an existing app link
-
-If you already have a clone, register its catalog from the repository root:
-
-```sh
-codex plugin marketplace add .
-codex plugin add rumokit@rumokit
-```
-
-Use either the GitHub source or the local checkout for this catalog, not both.
-
-A generated `codex://plugins/…?marketplacePath=…` link opens a plugin in a
-catalog on that computer. You can install it through the app. The link is not a
-portable installer for another user's computer. For public installation, use
-the GitHub commands above.
-
-If you installed through an app link, inspect its source in Codex before
-registering another copy. A local source and a GitHub source can contain the
-same plugin name at different versions.
-
-### Update
-
-For a GitHub installation that follows the default branch:
-
-```sh
-codex plugin marketplace upgrade rumokit
-codex plugin add rumokit@rumokit
-```
-
-Check the installed version, review any changed hook, and start a new task.
-A catalog pinned to a tag stays on that tag. Update a local checkout at its
-source and reinstall through the same catalog.
-
-If you previously installed the separate `rumokit-codex` adapter from version
-1.0.0, remove it after updating the main plugin:
-
-```sh
-codex plugin remove rumokit-codex@rumokit
-```
-
-Run that command only if the old adapter is installed. New installations need
-only `rumokit`; the old adapter is retained for compatibility.
-
-### Uninstall
-
-For the GitHub or local catalog named `rumokit`:
-
-```sh
-codex plugin remove rumokit@rumokit
-codex plugin marketplace remove rumokit
-```
-
-Remove the old adapter first if it is still installed. For installations in
-another catalog, use that catalog's plugin entry instead. Start a new task so
-previously loaded instructions do not remain in context.
-
-## Devin CLI
-
-### Install
-
-```sh
-devin plugins install --local raffr85/rumokit
-```
-
-Review the plugin trust request, then start a new session. Check the installation:
-
-```sh
-devin plugins info rumokit
-devin plugins list
-```
-
-The root plugin contains the skills and startup hook. The v1 acceptance case
-used Devin CLI 3000.10.27.
-
-`--local` installs for the current user on this machine, without adding the plugin
-to synced personal plugins. It can affect sessions in other projects. Omit
-`--local` only if you want the plugin synced through your Devin personal account.
-
-### Update or uninstall
-
-To fetch the latest version:
-
-```sh
-devin plugins update rumokit
-```
-
-Review the changes and start a new session. To uninstall the machine-local plugin:
-
-```sh
-devin plugins remove --local rumokit
-```
-
-Start a new session after removal. A synced personal installation has a separate
-removal path in Devin.
-
-### Use a local checkout
-
-For plugin development, run `devin plugins install --local .` from the RumoKit
-repository root. Devin links to that directory, so keep it in place. Reviewed
-edits take effect in the next session without an update command.
+Check that `rumokit` is enabled. The unpacked plugin manifest should report `2.3.0-beta.1`. Review the SessionStart hook in `/hooks`. Start a fresh session after trusting it. To return to this profile, set `beta` as above and run `CODEX_HOME="$beta/codex-home" codex --no-daemon`. Launch Codex normally to use your usual profile.
 
 ## Claude Code
 
-### Install from GitHub
-
-Run these commands inside Claude Code:
-
-```text
-/plugin marketplace add raffr85/rumokit
-/plugin install rumokit@rumokit
-```
-
-Follow Claude Code's trust prompts, then start a new session. Open `/plugin`
-and check the Installed tab for RumoKit. The plugin includes the skills and
-`SessionStart` hook. To invoke a focused skill directly:
-
-```text
-/rumokit:understand-code
-```
-
-A full behavioral acceptance run on Claude Code has not been completed.
-
-### Update or uninstall
-
-From your terminal, refresh the catalog and update the installed plugin:
+Use a profile without another RumoKit installation. Load this directory for one session.
 
 ```sh
-claude plugin marketplace update rumokit
-claude plugin update rumokit@rumokit
+CLAUDE_CONFIG_DIR="$beta/claude-home" claude --plugin-dir "$beta/plugin"
 ```
 
-Review any changed hooks and start a new session. To uninstall, open `/plugin`
-inside Claude Code, select RumoKit in the Installed tab, and choose Uninstall.
+Follow the host's sign-in and trust prompts. Check `/plugin` for RumoKit. Launch Claude Code normally to leave this trial.
 
-### Try a local copy for one session
+## Devin CLI
 
-For a session-only trial of the default branch, use a clone:
+Use a separate OS account or disposable environment for these commands if you already have RumoKit. `--local` still affects other projects under the same user on this machine. It avoids adding the plugin to synced personal plugins.
 
 ```sh
-git clone --depth 1 https://github.com/raffr85/rumokit.git
-cd rumokit
-claude --plugin-dir .
+devin plugins install --local "$beta/plugin"
+devin plugins info rumokit
 ```
 
-Follow the trust prompts. Keep the clone in place for later sessions using this
-command. To start without this copy, launch `claude` without `--plugin-dir`.
-Any separately installed persistent copy remains enabled until you remove it.
+Review the trust request and start a new session. To remove this machine-local trial, run `devin plugins remove --local rumokit` in the same isolated account.
 
-## Other Agent Skills clients
+## Other clients
 
-Use your client's skill installation mechanism to load the directories under
-`skills/`. Keep the supporting files inside each skill directory. Select
-`use-rumokit` for routed work or invoke a focused skill directly.
+Use your client's Agent Skills loader for `skills/use-rumokit/`. Full also includes specialist directories. Keep the supporting files and relative paths together. A skills-only client may require you to select `use-rumokit` explicitly.
 
-Skills-only installation does not add a startup hook. Automatic routing needs
-a supported host integration. Portability of the instructions does not mean
-that every client or model has been behaviorally validated.
+## Check activation
 
-## Confirm activation
+Expect one RumoKit skill in Core or 34 in Full. A trusted startup hook supplies [Direct](../skills/use-rumokit/SKILL.md) inside `<RUMOKIT_BOOTSTRAP>`. Check the new session's startup context or hook log where available. A catalog listing confirms discovery only. If the hook is unavailable, select `use-rumokit` directly.
 
-In a new session, check both the available skills and, if enabled, the startup
-hook output. Try an explanation-only request in a disposable project. Confirm
-that the agent loads `understand-code`, explains the requested behavior, and
-does not edit files. This checks loading and basic scope, not overall quality.
+## Update
 
-Keep your domain and tool plugins. Choose one default workflow router for the
-task. Multiple routers can impose conflicting planning, approval, test, or
-delegation rules.
+The commands above pin a specific beta asset. For a different package, use a fresh directory and profile. Do not add the legacy `rumokit-codex` adapter. Both ZIPs already include the hook. To stay on the stable channel, use the [stable instructions](https://github.com/raffr85/rumokit/blob/v2.2.1/docs/INSTALL.md).
 
-A default workflow and a useful utility are different choices. You can keep
-individual writing, debugging, and review skills while selecting RumoKit for
-task guidance. An installed plugin with a mandatory startup router may still
-impose its process even when RumoKit is loaded.
+## Build from the tagged source
 
-For the pstack-claude version reviewed here, `session hook: off` in the host's
-pstack model sheet disables its startup injection without deleting its skills.
-Use its `setup-pstack` instructions to locate the correct sheet for your host.
-This is a user-selected configuration change, not something RumoKit applies
-automatically. It does not disable other globally active workflow instructions,
-including Superpowers. Confirm the actual startup context in a new session;
-do not infer isolation from a disabled hook or a disposable repository alone.
+From a clean checkout of `v2.3.0-beta.1`, choose one command. The builder requires Python 3.10+ and creates a new plugin directory. It does not install a plugin.
 
-For an isolated trial, use the host's supported profile isolation. A disposable
-project alone does not isolate user-wide plugins or instructions.
+```sh
+python3 tools/build.py ../rumokit-core
+python3 tools/build.py ../rumokit-full --specialists
+```
 
-## Host documentation
-
-- [Codex plugin packaging](https://developers.openai.com/plugins/build/plugins)
-- [Codex hook review](https://learn.chatgpt.com/docs/hooks#review-and-trust-hooks)
-- [Devin CLI plugins](https://docs.devin.ai/cli/extensibility/plugins/overview)
-- [Claude Code plugins](https://code.claude.com/docs/en/plugins)
-- [Agent Skills specification](https://agentskills.io/specification)
+[Codex plugin packaging](https://developers.openai.com/plugins/build/plugins) · [Codex hook review](https://learn.chatgpt.com/docs/hooks#review-and-trust-hooks) · [Devin CLI plugins](https://docs.devin.ai/cli/extensibility/plugins/overview) · [Claude Code plugins](https://code.claude.com/docs/en/plugins) · [Agent Skills specification](https://agentskills.io/specification)

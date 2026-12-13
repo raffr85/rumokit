@@ -35,7 +35,7 @@ class AdapterPackagingTest(unittest.TestCase):
 
         self.assertEqual(len(versions), 1)
 
-    def test_claude_session_start_emits_the_portable_router(self) -> None:
+    def test_claude_session_start_emits_the_direct_core(self) -> None:
         completed = subprocess.run(
             [str(ROOT / "hooks" / "session-start")],
             check=False,
@@ -51,7 +51,9 @@ class AdapterPackagingTest(unittest.TestCase):
         context = hook_output["additionalContext"]
         self.assertIn("<RUMOKIT_BOOTSTRAP>", context)
         self.assertIn("# Use RumoKit", context)
-        self.assertIn("scope-product-increment", context)
+        self.assertIn("User decisions and scoped delegations", context)
+        self.assertNotIn("clarify-intent", context)
+        self.assertLess(len(context.encode()), 1024)
         self.assertNotIn(str(ROOT), context)
 
     def test_claude_session_start_works_from_a_relocated_plugin_root(self) -> None:
@@ -60,7 +62,7 @@ class AdapterPackagingTest(unittest.TestCase):
             shutil.copytree(
                 ROOT,
                 relocated,
-                ignore=shutil.ignore_patterns(".git", "__pycache__", "tests"),
+                ignore=shutil.ignore_patterns(".git", "__pycache__", "tests", "experiments", "lab", ".venv"),
             )
             command = load_json(relocated / "hooks" / "hooks.json")["hooks"][
                 "SessionStart"
@@ -78,7 +80,7 @@ class AdapterPackagingTest(unittest.TestCase):
         hook_output = json.loads(completed.stdout)["hookSpecificOutput"]
         self.assertEqual(hook_output["hookEventName"], "SessionStart")
         self.assertIn("# Use RumoKit", hook_output["additionalContext"])
-        self.assertIn("clarify-intent", hook_output["additionalContext"])
+        self.assertIn("Check the artifact or action actually submitted", hook_output["additionalContext"])
         self.assertNotIn(str(ROOT), hook_output["additionalContext"])
 
     def test_claude_layout_hook_has_no_host_specific_source_filter(self) -> None:
@@ -113,7 +115,7 @@ class AdapterPackagingTest(unittest.TestCase):
             self.assertEqual((ROOT / path).resolve(), ROOT)
         self.assertTrue((ROOT / "hooks" / "session-start").is_file())
 
-    def test_session_start_preserves_the_complete_router(self) -> None:
+    def test_session_start_preserves_the_complete_core(self) -> None:
         completed = subprocess.run(
             [str(ROOT / "hooks" / "session-start")],
             check=True, capture_output=True, text=True,
@@ -123,7 +125,7 @@ class AdapterPackagingTest(unittest.TestCase):
         router = (ROOT / "skills" / "use-rumokit" / "SKILL.md").read_text().rstrip("\n")
         self.assertIn(router, context)
 
-    def test_session_start_reports_a_missing_router(self) -> None:
+    def test_session_start_reports_a_missing_core(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             completed = subprocess.run(
                 [str(ROOT / "hooks" / "session-start")],
@@ -132,7 +134,7 @@ class AdapterPackagingTest(unittest.TestCase):
             )
         self.assertNotEqual(completed.returncode, 0)
         self.assertEqual(completed.stdout, "")
-        self.assertIn("router is not readable", completed.stderr)
+        self.assertIn("Direct core is not readable", completed.stderr)
 
     def test_codex_hook_emits_its_bundled_bootstrap(self) -> None:
         adapter = ROOT / "adapters" / "rumokit-codex"

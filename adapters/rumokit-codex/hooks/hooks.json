@@ -1,5 +1,5 @@
 {
-  "description": "Activate RumoKit's portable router in Codex.",
+  "description": "Locate the installed RumoKit core in legacy Codex setups.",
   "hooks": {
     "SessionStart": [
       {

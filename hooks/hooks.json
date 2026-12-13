@@ -1,5 +1,5 @@
 {
-  "description": "Load RumoKit's portable router at session start and after context resets in Codex, Claude Code, and compatible hosts.",
+  "description": "Load RumoKit Direct at session start and after context resets in Codex, Claude Code, and compatible hosts.",
   "hooks": {
     "SessionStart": [
       {

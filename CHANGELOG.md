@@ -1,5 +1,12 @@
 # Changes
 
+## 2.3.0-beta.1 · 13 December 2026
+
+- Make Direct.1 the startup core. It connects a consequential choice to its source, a distinguishing example and the result actually submitted.
+- Offer Core by default and Full with the same startup text plus all 33 existing specialists on demand. [Install one in isolation](docs/INSTALL.md).
+- Document [observed gains and regressions](docs/VALIDATION.md#direct1-public-beta), including extra owner contact and missed ambiguity.
+- Keep v2.2.1 stable. Direct.2–4 and runtime enforcement remain experimental and are excluded from the beta.
+
 ## 2.2.1
 
 - Recognize workstyle feedback inside an ordinary task. Apply existing defaults in fresh chats and keep one-off exceptions local. Reuse each host's private instruction facility for standing preferences.

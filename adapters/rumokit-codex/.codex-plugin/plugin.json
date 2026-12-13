@@ -1,13 +1,13 @@
 {
   "name": "rumokit-codex",
-  "version": "2.2.1",
+  "version": "2.3.0-beta.1",
   "description": "Legacy startup adapter for RumoKit 1.0.0. New installations need only the main rumokit package.",
   "author": {
     "name": "Rafael Affonso",
     "url": "https://github.com/raffr85"
   },
   "license": "MIT",
-  "homepage": "https://github.com/raffr85/rumokit#readme",
+  "homepage": "https://github.com/raffr85/rumokit/tree/v2.3.0-beta.1#readme",
   "repository": "https://github.com/raffr85/rumokit",
   "keywords": [
     "coding-agents",

@@ -1,12 +1,12 @@
 # Catalog method
 
-RumoKit grows by distinct capability, not by lifecycle coverage, upstream imitation, or benchmark-specific patches.
+Each specialist addresses a distinct engineering problem. The Direct core can run on its own.
 
 ## Keep or split a skill
 
 Keep a skill separate when all four statements hold:
 
-1. Users or the router can recognize its trigger.
+1. A user or agent can recognize when the skill will help.
 2. Its result has a distinct completion condition.
 3. It prevents a named failure that broader guidance does not handle well.
 4. Hiding it inside another skill would make routing, stopping, or verification ambiguous.
@@ -22,7 +22,7 @@ A local decision not to add machinery is not a standing constraint. Add or split
 - Investigate facts before asking the user.
 - Use conditions tied to observable task properties. Avoid universal rituals with exemption lists.
 - Keep the common path in `SKILL.md`. Add a reference or asset only when the main path does not need it.
-- When a decision rule moves to another skill, identify every owner that needs it and make the required or conditional dependency explicit. Check direct invocation as well as router entry; a rule that stays unloaded cannot guide the task. Clarification is required for new requested results, not conditional on the agent already noticing ambiguity.
+- When a decision rule moves to another skill, identify every owner that needs it and make the required or conditional dependency explicit. Check direct invocation and discovery separately. Ask when an unresolved choice materially changes the result and no applicable source or delegation settles it.
 - Keep host tool names, model slugs, and subagent syntax outside the portable core.
 - Preserve user authority. Guidance never grants permission for another action.
 - Keep the owner's response-relevance pass inline. Design, specification, planning, implementation, fixes, refactoring, and review use `reduce-complexity` on the affected artifact, reusing an equivalent check. Explicit cleanup remains a direct capability. Check proposed mechanisms against accepted outcomes before treating them as requirements. Neither mechanism can narrow required outcomes, erase meaningful caveats, or clean an unresolved decision into an assumption.

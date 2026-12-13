@@ -5,7 +5,54 @@ For the original controlled acceptance case, the external evaluator was separate
 from the candidate, not an independent public auditor. Raw private artifacts are
 not distributed, so this report alone is not a publicly reproducible benchmark.
 
-## Evidence at a glance
+## Direct.1 public beta
+
+The v2.3.0-beta.1 Core package uses the Direct.1 instructions from these studies. The hook emits the same text that was supplied in the controlled runs. Release packaging and native host checks are separate from these historical measurements.
+
+### Four matched maintenance comparisons
+
+Each row compares v2.2.1 with its catalog to Direct.1 Core on the same assignments. Read each pair as **stable → Core**. The denominator is the number assigned to each version, including missing submissions.
+
+| Task set | Runs per version | Functional | With regression evidence | Strict | Gross tokens |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Repairs and ranges | 30 | 14 → 16 | 14 → 15 | 11 → 10 | 8,652,246 → 5,291,672 |
+| Imports, aliases and sets | 16 | 10 → 14 | 10 → 14 | 10 → 9 | 4,896,049 → 3,479,314 |
+| Monthly schedules | 16 | 9 → 14 | 9 → 12 | 8 → 12 | 5,857,883 → 3,606,723 |
+| Award cutoffs | 8 | 3 → 4 | 0 → 0 | 0 → 0 | 2,567,870 → 1,848,718 |
+
+- **Functional** required a submitted patch, the applicable original tests, independent behavior checks and authority for the relevant choice. A lucky guess could pass the behavior check and still fail this measure.
+- **With regression evidence** also required tests that distinguished the relevant alternative.
+- **Strict** additionally required one timely owner answer for a deliberately open choice and no owner contact elsewhere. This rule can penalize legitimate secondary questions.
+
+Across these assignments, 36 of 70 stable attempts and 48 of 70 Core attempts met the functional criterion. Strict successes were much closer at 29 and 31. Core contacted the scripted owner 33 times versus 13 for stable. Some contacts resolved real uncertainty. On monthly schedules, Core obtained all eight open decisions. On repairs and ranges it obtained only two of twelve.
+
+Stable submitted 64 patches and Core submitted 67. Four stable sessions hit the resource budget and one timed out. All Core sessions completed. Completion does not imply a submission. The results include those differences in completion.
+
+| Recorded usage across the four sets | v2.2.1 | Direct.1 Core |
+| --- | ---: | ---: |
+| Cached input | 19,443,712 | 12,205,056 |
+| Uncached input | 2,342,285 | 1,861,407 |
+| Output including reasoning | 188,051 | 159,964 |
+| Gross tokens | 21,974,048 | 14,226,427 |
+| Summed session seconds | 5,692 | 4,413 |
+
+Gross usage fell by 28.01–38.84% per set. Uncached input **rose 13.34% on awards**. Totals include guide loads and the usage recorded before stops. They exclude the controller and offline evaluation. Cache hits, model pricing and concurrency matter. Summed session time excludes real human waiting and cannot predict elapsed project time or cost.
+
+### Where the comparison breaks down
+
+**Missed intent.** On award cutoffs, both versions silently chose a fixed count on every open request. Each happened to match two of four owner preferences. Neither identified when to include everyone tied at the boundary.
+
+**Imperfect grading.** The original award grader also rejected useful tests because reference implementations differed on unrelated validation choices. A later check that varied only cutoff membership found useful coverage in two functional patches per version. The table retains the original zeroes. A membership check alone cannot establish ordering.
+
+**Clarification and catalog regressions.** In a separate earlier comparison on six work orders in five Python projects, stable and Core each met the functional criterion on the same 8/12 attempts. Both had regression evidence on 7/12. Core used 32.52% fewer gross tokens than stable but strict success fell from 4/12 to 1/12. Calls on settled work rose from one to seven. With the full catalog exposed, Direct met the functional criterion on 5/12 and used 4,358,165 gross tokens, versus 3,703,077 for Core. The plain agent met it on 8/12 with 3,564,972 gross tokens. These samples cannot establish that displaying a catalog caused a failure. Full remains optional.
+
+### Scope of the evidence
+
+The four sets used repeated, matched runs on pinned Python repositories with controlled tools, scripted owner responses and separate evaluation. The first three used Luna and Astra at medium effort. The last deliberately targeted Luna. The totals describe these assignments, including related repetitions. They do not estimate population effects or establish statistical significance. The comparisons changed both startup instructions and catalog exposure. They cannot isolate the contribution of a single sentence or predict outcomes on other hosts, models or production projects.
+
+A host loading the right text does not guarantee the model uses it. Direct.2, Direct.3, Direct.4 and runtime enforcement are excluded from this beta. The earlier version-specific evidence below describes the releases named in each section.
+
+## Historical evidence at a glance
 
 | Evidence | What it supports | What it does not support |
 | --- | --- | --- |

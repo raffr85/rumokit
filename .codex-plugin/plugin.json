@@ -1,13 +1,13 @@
 {
   "name": "rumokit",
-  "version": "2.2.1",
-  "description": "Portable coding-agent workflows to clarify intent, adapt the process, and verify the outcome.",
+  "version": "2.3.0-beta.1",
+  "description": "RumoKit Direct checks intent against the delivered result, with 33 optional engineering skills.",
   "author": {
     "name": "Rafael Affonso",
     "url": "https://github.com/raffr85"
   },
   "license": "MIT",
-  "homepage": "https://github.com/raffr85/rumokit#readme",
+  "homepage": "https://github.com/raffr85/rumokit/tree/v2.3.0-beta.1#readme",
   "repository": "https://github.com/raffr85/rumokit",
   "keywords": [
     "coding-agents",
@@ -18,13 +18,14 @@
   ],
   "skills": "./skills/",
   "interface": {
-    "displayName": "RumoKit",
+    "displayName": "RumoKit Direct + specialists (beta)",
     "shortDescription": "Help your agent build what you actually meant",
-    "longDescription": "Clarify the intended outcome, select the skills the task needs, and verify the final result against what the user agreed. Planning, tests, reviews, and subagents adapt to the work.",
+    "longDescription": "Identify the decision that changes the result. Check the submitted work against its source. Use a specialist for a specific engineering problem.",
     "developerName": "Rafael Affonso",
     "category": "Developer Tools",
     "capabilities": [
-      "Adaptive workflow routing",
+      "Intent and decision authority",
+      "Outcome verification",
       "Research and design",
       "Implementation guidance",
       "Verification and review",
