@@ -5,13 +5,13 @@ For the original controlled acceptance case, the external evaluator was separate
 from the candidate, not an independent public auditor. Raw private artifacts are
 not distributed, so this report alone is not a publicly reproducible benchmark.
 
-## Direct.1 public beta
+## Direct.1 evidence
 
-The v2.3.0-beta.1 Core package uses the Direct.1 instructions from these studies. The hook emits the same text that was supplied in the controlled runs. Release packaging and native host checks are separate from these historical measurements.
+The v2.3.0 release preserves the Direct.1 instructions and hook from v2.3.0-beta.1. The standard installation is Full, which exposes 33 specialist descriptions in addition to the core. The comparisons below measured Core alone unless they explicitly mention the catalog. The same startup text can lead to different outcomes when the host also shows the catalog. These are historical measurements. We did not rerun the campaigns for the stable release.
 
 ### Four matched maintenance comparisons
 
-Each row compares v2.2.1 with its catalog to Direct.1 Core on the same assignments. Read each pair as **stable → Core**. The denominator is the number assigned to each version, including missing submissions.
+Each row compares v2.2.1 with its catalog to Direct.1 Core on the same assignments. In this section, **stable** means the previous v2.2.1 control. Read each pair as **v2.2.1 → Core**. The denominator is the number assigned to each version, including missing submissions.
 
 | Task set | Runs per version | Functional | With regression evidence | Strict | Gross tokens |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -50,7 +50,7 @@ Gross usage fell by 28.01–38.84% per set. Uncached input **rose 13.34% on awar
 
 The four sets used repeated, matched runs on pinned Python repositories with controlled tools, scripted owner responses and separate evaluation. The first three used Luna and Astra at medium effort. The last deliberately targeted Luna. The totals describe these assignments, including related repetitions. They do not estimate population effects or establish statistical significance. The comparisons changed both startup instructions and catalog exposure. They cannot isolate the contribution of a single sentence or predict outcomes on other hosts, models or production projects.
 
-A host loading the right text does not guarantee the model uses it. Direct.2, Direct.3, Direct.4 and runtime enforcement are excluded from this beta. The earlier version-specific evidence below describes the releases named in each section.
+A host loading the right text does not guarantee the model uses it. Direct.2, Direct.3, Direct.4 and runtime enforcement are excluded from v2.3.0. The earlier version-specific evidence below describes the releases named in each section.
 
 ## Historical evidence at a glance
 

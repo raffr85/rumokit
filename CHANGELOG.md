@@ -1,10 +1,17 @@
 # Changes
 
+## 2.3.0 · 13 December 2026
+
+- Start with Direct.1. Use a distinguishing example to check the decision that governs the work, then verify the delivered result against it.
+- Ship the 33 existing specialists on demand in the standard installation. The separate Core download contains the same startup guidance alone.
+- Keep the beta's core, specialists and hook unchanged. The [evidence](docs/VALIDATION.md#direct1-evidence) distinguishes Core results from catalog exposure and documents known regressions.
+- [Upgrade an existing installation](docs/INSTALL.md#update). Disable any separate beta copy to avoid duplicate skills and hooks.
+
 ## 2.3.0-beta.1 · 13 December 2026
 
 - Make Direct.1 the startup core. It connects a consequential choice to its source, a distinguishing example and the result actually submitted.
-- Offer Core by default and Full with the same startup text plus all 33 existing specialists on demand. [Install one in isolation](docs/INSTALL.md).
-- Document [observed gains and regressions](docs/VALIDATION.md#direct1-public-beta), including extra owner contact and missed ambiguity.
+- Offer Core by default and Full with the same startup text plus all 33 existing specialists on demand. [Beta installation notes](https://github.com/raffr85/rumokit/blob/v2.3.0-beta.1/docs/INSTALL.md).
+- Document [observed gains and regressions](docs/VALIDATION.md#direct1-evidence), including extra owner contact and missed ambiguity.
 - Keep v2.2.1 stable. Direct.2–4 and runtime enforcement remain experimental and are excluded from the beta.
 
 ## 2.2.1

@@ -33,7 +33,7 @@ class LocalPackagingTest(unittest.TestCase):
                 for manifest in (".codex-plugin", ".claude-plugin"):
                     info = json.loads((plugin / manifest / "plugin.json").read_text())
                     self.assertEqual((info["name"], info["version"]),
-                                     ("rumokit", "2.3.0-beta.1"))
+                                     ("rumokit", "2.3.0"))
                 for marketplace in (".agents/plugins", ".claude-plugin"):
                     data = json.loads((plugin / marketplace / "marketplace.json").read_text())
                     self.assertEqual([item["name"] for item in data["plugins"]], ["rumokit"])

@@ -14,7 +14,7 @@ Core alone does not include the previous router or automatically apply specialis
 
 The hook supplies context on hosts that support and trust it. The agent can still ask unnecessary questions, miss a decision or accept tests that repeat its own mistake. RumoKit does not enforce decisions at a destination. Later Direct variants and experimental host checks are outside this release.
 
-[Install the beta](INSTALL.md) · [Measured results](VALIDATION.md#direct1-public-beta) · [Trust model](SECURITY.md)
+[Install RumoKit](INSTALL.md) · [Measured results](VALIDATION.md#direct1-evidence) · [Trust model](SECURITY.md)
 
 ## Catalog
 

@@ -31,7 +31,7 @@ def build(destination: Path, *, specialists: bool = False) -> None:
             data = json.loads(source.read_text())
             data["description"] = "RumoKit Direct checks consequential decisions and the delivered result against user intent."
             ui = data.get("interface", data)
-            ui["displayName"] = "RumoKit Direct Core (beta)"
+            ui["displayName"] = "RumoKit Direct Core"
             if "interface" in data:
                 ui["longDescription"] = data["description"]
                 ui["capabilities"] = ["Intent and decision authority", "Outcome verification"]
