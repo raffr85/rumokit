@@ -158,6 +158,7 @@ class HermesTest(HostTest):
 @unittest.skipUnless(shutil.which("node"), "OpenCode plugins are JavaScript")
 class OpenCodeTest(HostTest):
     SCRIPT = """
+import { writeFileSync } from "node:fs"
 import { RumoKit } from %s
 const [asked, page, directory] = process.argv.slice(1), sent = []
 const client = { session: {
@@ -165,6 +166,7 @@ const client = { session: {
   promptAsync: async ({ path, body }) => { sent.push([path.id, body]) } } }
 const hooks = await RumoKit({ client, directory })
 const edit = async (sessionID) => {
+  writeFileSync(page, "novo")
   const output = { output: "ok" }
   await hooks["tool.execute.after"]({ tool: "write", sessionID, args: { filePath: page, content: "novo" } }, output)
   return output.output
@@ -183,7 +185,6 @@ console.log(JSON.stringify({ before, after, sent }))
 """
 
     def test_opencode(self):
-        self.write_page()
         entry = PLUGIN / load("package.json")["main"]
         command = ["node", "--input-type=module", "-e", self.SCRIPT % json.dumps(entry.as_uri()), ASKED, str(self.page), str(self.repo)]
         seen = self.run_command(command, {})
