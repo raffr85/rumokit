@@ -8,6 +8,9 @@
 /results/
 /experiments/
 /evals/
+/research/
+/research-intencao-v2/
+/dist/
 *.log
 *.jsonl
 
@@ -19,6 +22,7 @@
 # Development residue
 node_modules/
 __pycache__/
+*.pyc
 .venv/
 .env
 .DS_Store

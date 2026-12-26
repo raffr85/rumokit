@@ -1,0 +1,11 @@
+name: rumokit
+version: 3.0.0
+description: Before your agent says it is done, RumoKit makes it look for what you would send back and fix that first.
+author: Rafael Affonso
+homepage: https://github.com/raffr85/rumokit
+license: MIT
+provides_hooks:
+  - pre_llm_call
+  - transform_tool_result
+  - post_compaction
+  - pre_verify

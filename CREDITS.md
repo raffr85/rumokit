@@ -12,6 +12,6 @@ community. Their public work was valuable study material during development.
 These acknowledgments do not imply affiliation, endorsement, or dependencies
 you must install. Linked projects retain their own licenses.
 
-RumoKit uses the [Agent Skills](https://agentskills.io/specification) format.
-Its measured results and limitations are in the
-[validation report](docs/VALIDATION.md).
+We also thank the authors of the studies we compared RumoKit with. The
+[validation report](docs/VALIDATION.md) lists them, with the measured results
+and their limits.

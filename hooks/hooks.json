@@ -1,14 +1,52 @@
 {
-  "description": "Load RumoKit Direct at session start and after context resets in Codex, Claude Code, and compatible hosts.",
+  "description": "Keep the person's words, and check the delivery against them before the agent stops.",
   "hooks": {
-    "SessionStart": [
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "command -v python3 >/dev/null || exit 0; python3 -I -S \"${CLAUDE_PLUGIN_ROOT}/hooks/rumokit.py\"",
+            "commandWindows": "python -I -S \"${CLAUDE_PLUGIN_ROOT}\\hooks\\rumokit.py\"",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
       {
         "matcher": "",
         "hooks": [
           {
             "type": "command",
-            "command": "\"${CLAUDE_PLUGIN_ROOT}/hooks/session-start\"",
-            "async": false
+            "command": "command -v python3 >/dev/null || exit 0; python3 -I -S \"${CLAUDE_PLUGIN_ROOT}/hooks/rumokit.py\"",
+            "commandWindows": "python -I -S \"${CLAUDE_PLUGIN_ROOT}\\hooks\\rumokit.py\"",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "command -v python3 >/dev/null || exit 0; python3 -I -S \"${CLAUDE_PLUGIN_ROOT}/hooks/rumokit.py\"",
+            "commandWindows": "python -I -S \"${CLAUDE_PLUGIN_ROOT}\\hooks\\rumokit.py\"",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "command -v python3 >/dev/null || exit 0; python3 -I -S \"${CLAUDE_PLUGIN_ROOT}/hooks/rumokit.py\"",
+            "commandWindows": "python -I -S \"${CLAUDE_PLUGIN_ROOT}\\hooks\\rumokit.py\"",
+            "timeout": 20
           }
         ]
       }

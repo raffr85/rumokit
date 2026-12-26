@@ -1,6 +1,6 @@
 {
   "name": "rumokit",
-  "description": "RumoKit workflows for coding agents.",
+  "description": "RumoKit for coding agents.",
   "owner": {
     "name": "Rafael Affonso"
   },
@@ -8,7 +8,7 @@
     {
       "name": "rumokit",
       "source": "./",
-      "description": "Help your coding agent build what you actually meant."
+      "description": "Before your agent says it is done, RumoKit makes it look for what you would send back and fix that first."
     }
   ]
 }

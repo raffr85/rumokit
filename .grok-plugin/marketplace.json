@@ -1,0 +1,14 @@
+{
+  "name": "rumokit",
+  "description": "RumoKit for coding agents.",
+  "owner": {
+    "name": "Rafael Affonso"
+  },
+  "plugins": [
+    {
+      "name": "rumokit",
+      "source": "./",
+      "description": "Before your agent says it is done, RumoKit makes it look for what you would send back and fix that first."
+    }
+  ]
+}

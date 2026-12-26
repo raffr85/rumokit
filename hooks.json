@@ -1,0 +1,30 @@
+{
+  "rumokit": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "python3 -I -S hooks/rumokit.py",
+        "timeout": 20
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I -S hooks/rumokit.py",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "python3 -I -S hooks/rumokit.py",
+        "timeout": 20
+      }
+    ]
+  }
+}

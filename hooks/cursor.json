@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "hooks": {
+    "beforeSubmitPrompt": [
+      {
+        "command": "PLUGIN_DATA=\"$HOME/.rumokit\" python3 -I -S \"${CURSOR_PLUGIN_ROOT}/hooks/rumokit.py\"",
+        "timeout": 20
+      }
+    ],
+    "postToolUse": [
+      {
+        "command": "PLUGIN_DATA=\"$HOME/.rumokit\" python3 -I -S \"${CURSOR_PLUGIN_ROOT}/hooks/rumokit.py\"",
+        "timeout": 20
+      }
+    ],
+    "preCompact": [
+      {
+        "command": "PLUGIN_DATA=\"$HOME/.rumokit\" python3 -I -S \"${CURSOR_PLUGIN_ROOT}/hooks/rumokit.py\"",
+        "timeout": 20
+      }
+    ],
+    "stop": [
+      {
+        "command": "PLUGIN_DATA=\"$HOME/.rumokit\" python3 -I -S \"${CURSOR_PLUGIN_ROOT}/hooks/rumokit.py\"",
+        "timeout": 20
+      }
+    ]
+  }
+}

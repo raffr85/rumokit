@@ -1,40 +1,29 @@
 {
   "name": "rumokit",
-  "version": "2.3.0",
-  "description": "RumoKit Direct checks intent against the delivered result, with 33 optional engineering skills.",
+  "version": "3.0.0",
+  "description": "Before your agent says it is done, RumoKit makes it look for what you would send back and fix that first.",
   "author": {
     "name": "Rafael Affonso",
     "url": "https://github.com/raffr85"
   },
   "license": "MIT",
-  "homepage": "https://github.com/raffr85/rumokit/tree/v2.3.0#readme",
+  "homepage": "https://github.com/raffr85/rumokit/tree/v3.0.0#readme",
   "repository": "https://github.com/raffr85/rumokit",
   "keywords": [
     "coding-agents",
-    "software-quality",
-    "software-engineering",
     "verification",
-    "multi-repository"
+    "software-engineering",
+    "hooks"
   ],
-  "skills": "./skills/",
   "interface": {
     "displayName": "RumoKit",
-    "shortDescription": "Help your agent build what you actually meant",
-    "longDescription": "Identify the decision that changes the result. Check the submitted work against its source. Use a specialist for a specific engineering problem.",
+    "shortDescription": "Your agent checks its delivery before you do",
+    "longDescription": "RumoKit keeps your messages word for word. When the agent is about to finish, it holds the reply once, shows the agent what you said, and asks for the complaint you would most likely send back. The agent looks at each point, fixes what fails and then replies.",
     "developerName": "Rafael Affonso",
     "category": "Developer Tools",
     "capabilities": [
-      "Intent and decision authority",
-      "Outcome verification",
-      "Research and design",
-      "Implementation guidance",
-      "Verification and review",
-      "Multi-repository coordination"
-    ],
-    "defaultPrompt": [
-      "Establish the intended outcome, implement this change, and verify the result against what we agreed.",
-      "Fix this bug at its root cause and verify the real behavior.",
-      "Review this cross-repository change and its integration order."
+      "Check of the delivery before the reply",
+      "Your words kept after a compaction"
     ]
   }
 }
