@@ -1,20 +1,19 @@
 {
   "name": "rumokit",
   "displayName": "RumoKit",
-  "version": "2.3.0",
-  "description": "RumoKit Direct checks intent against the delivered result, with 33 optional engineering skills.",
+  "version": "3.0.0",
+  "description": "Before your agent says it is done, RumoKit makes it look for what you would send back and fix that first.",
   "author": {
     "name": "Rafael Affonso",
     "url": "https://github.com/raffr85"
   },
   "license": "MIT",
-  "homepage": "https://github.com/raffr85/rumokit/tree/v2.3.0#readme",
+  "homepage": "https://github.com/raffr85/rumokit/tree/v3.0.0#readme",
   "repository": "https://github.com/raffr85/rumokit",
   "keywords": [
     "coding-agents",
-    "software-quality",
-    "software-engineering",
     "verification",
-    "multi-repository"
+    "software-engineering",
+    "hooks"
   ]
 }

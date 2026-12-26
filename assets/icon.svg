@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="RumoKit">
+  <rect width="256" height="256" rx="56" fill="#0F172A"/>
+  <circle cx="128" cy="128" r="82" fill="none" stroke="#38BDF8" stroke-width="14"/>
+  <polygon points="168,84 142,144 114,116" fill="#38BDF8"/>
+  <polygon points="88,172 114,116 142,144" fill="#E2E8F0"/>
+  <circle cx="128" cy="128" r="10" fill="#0F172A"/>
+  <path d="M150 176 L168 194 L204 156" fill="none" stroke="#10B981" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

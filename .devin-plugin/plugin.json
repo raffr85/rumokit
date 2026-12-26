@@ -1,0 +1,19 @@
+{
+  "name": "rumokit",
+  "displayName": "RumoKit",
+  "version": "3.0.0",
+  "description": "Before your agent says it is done, RumoKit makes it look for what you would send back and fix that first.",
+  "author": {
+    "name": "Rafael Affonso",
+    "url": "https://github.com/raffr85"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/raffr85/rumokit/tree/v3.0.0#readme",
+  "repository": "https://github.com/raffr85/rumokit",
+  "keywords": [
+    "coding-agents",
+    "verification",
+    "software-engineering",
+    "hooks"
+  ]
+}

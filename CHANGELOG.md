@@ -1,17 +1,35 @@
 # Changes
 
+## 3.0.0 · 26 December 2026
+
+Version 3 is a new tool. It replaces the startup text and the 33 guides with a check at the end of the work.
+
+**If you use Codex, open `/hooks` after the upgrade and approve the four RumoKit hooks.** Until you do, RumoKit does nothing.
+
+- **The reply is held once.** After real work, the agent reads what you said, predicts what you would complain about, looks at each point and fixes what fails before it replies. In our tests it went straight to the real complaint in 51% of 61 new cases, against 26% for a generic "check again".
+- **Your words survive a compaction.** RumoKit saves each message word for word on your machine and gives them back to the agent, newest first, up to about 5,200 characters.
+- **Places the agent never opened.** The check lists files that share a name or a text with the change.
+- **It costs more.** In our long test conversations, about 38% more money in Claude Code and 83% more tokens in Codex, most of them cached.
+- **All guides are gone.** This breaks prompts that call one by name. See the [upgrade notes](docs/INSTALL.md#upgrade-from-2x).
+- **It needs Python 3.9 or later** and stores your messages locally for 30 days. See the [trust model](docs/SECURITY.md).
+- **More agents.** Besides Codex, Claude Code and Devin CLI, RumoKit now installs in Antigravity CLI, Grok, Hermes Agent and OpenCode. The Cursor files follow its documentation and nobody has run them yet. We measured the check in Codex and Claude Code only. See [what works in each agent](README.md#other-agents).
+- **Safety rules that are gone.** Some 2.x guides had specific rules about merges, force-pushes, secrets and private data in web searches. Version 3 says only that the agent must not publish, deploy, delete or send unless you asked for it. If you relied on the others, use branch protection and your agent's permissions, or add them to your project instructions.
+- **Removed.** The legacy `rumokit-codex` adapter, and the separate Core and Full downloads. There is one package now.
+
+See [what we measured](docs/VALIDATION.md) and [how to go back to 2.3.0](docs/INSTALL.md#go-back-to-230).
+
 ## 2.3.0 · 13 December 2026
 
 - Start with Direct.1. Use a distinguishing example to check the decision that governs the work, then verify the delivered result against it.
 - Ship the 33 existing specialists on demand in the standard installation. The separate Core download contains the same startup guidance alone.
-- Keep the beta's core, specialists and hook unchanged. The [evidence](docs/VALIDATION.md#direct1-evidence) distinguishes Core results from catalog exposure and documents known regressions.
-- [Upgrade an existing installation](docs/INSTALL.md#update). Disable any separate beta copy to avoid duplicate skills and hooks.
+- Keep the beta's core, specialists and hook unchanged. The [evidence](https://github.com/raffr85/rumokit/blob/v2.3.0/docs/VALIDATION.md#direct1-evidence) distinguishes Core results from catalog exposure and documents known regressions.
+- [Upgrade an existing installation](https://github.com/raffr85/rumokit/blob/v2.3.0/docs/INSTALL.md#update). Disable any separate beta copy to avoid duplicate skills and hooks.
 
 ## 2.3.0-beta.1 · 13 December 2026
 
 - Make Direct.1 the startup core. It connects a consequential choice to its source, a distinguishing example and the result actually submitted.
 - Offer Core by default and Full with the same startup text plus all 33 existing specialists on demand. [Beta installation notes](https://github.com/raffr85/rumokit/blob/v2.3.0-beta.1/docs/INSTALL.md).
-- Document [observed gains and regressions](docs/VALIDATION.md#direct1-evidence), including extra owner contact and missed ambiguity.
+- Document [observed gains and regressions](https://github.com/raffr85/rumokit/blob/v2.3.0/docs/VALIDATION.md#direct1-evidence), including extra owner contact and missed ambiguity.
 - Keep v2.2.1 stable. Direct.2–4 and runtime enforcement remain experimental and are excluded from the beta.
 
 ## 2.2.1
@@ -40,7 +58,7 @@
 - Shorten the startup router. Recover incomplete skill reads, check relevant
   alternative evidence when a source is unavailable, and continue authorized work.
 - Add reproducible, synthetic review, handoff, repair and product-decision
-  exercises. See the [validation results](docs/VALIDATION.md).
+  exercises. See the [validation results](https://github.com/raffr85/rumokit/blob/v2.3.0/docs/VALIDATION.md).
 
 ## 2.0.0
 

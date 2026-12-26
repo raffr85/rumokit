@@ -1,0 +1,54 @@
+{
+  "description": "The same hooks for Grok, which tells a compaction with another event.",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "command -v python3 >/dev/null || exit 0; python3 -I -S \"${CLAUDE_PLUGIN_ROOT}/hooks/rumokit.py\"",
+            "commandWindows": "python -I -S \"${CLAUDE_PLUGIN_ROOT}\\hooks\\rumokit.py\"",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "command -v python3 >/dev/null || exit 0; python3 -I -S \"${CLAUDE_PLUGIN_ROOT}/hooks/rumokit.py\"",
+            "commandWindows": "python -I -S \"${CLAUDE_PLUGIN_ROOT}\\hooks\\rumokit.py\"",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "PostCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "command -v python3 >/dev/null || exit 0; python3 -I -S \"${CLAUDE_PLUGIN_ROOT}/hooks/rumokit.py\"",
+            "commandWindows": "python -I -S \"${CLAUDE_PLUGIN_ROOT}\\hooks\\rumokit.py\"",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "command -v python3 >/dev/null || exit 0; python3 -I -S \"${CLAUDE_PLUGIN_ROOT}/hooks/rumokit.py\"",
+            "commandWindows": "python -I -S \"${CLAUDE_PLUGIN_ROOT}\\hooks\\rumokit.py\"",
+            "timeout": 20
+          }
+        ]
+      }
+    ]
+  }
+}
